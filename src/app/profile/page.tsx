@@ -52,7 +52,7 @@ export default function ProfilePage() {
       formData.append("image", file);
 
       // FormData পাঠানোর সময় Content-Type header দেওয়া যাবে না
-      const response = await apiFetch("http://localhost:5000/api/upload", {
+      const response = await apiFetch(`${process.env.NEXT_PUBLIC_API_URL}/api/upload`, {
         method: "POST",
         body: formData,
       });
@@ -89,7 +89,7 @@ export default function ProfilePage() {
       setIsSaving(true);
 
       const response = await apiFetch(
-        "http://localhost:5000/api/users/profile",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/users/profile`,
         {
           method: "PATCH",
           headers: {

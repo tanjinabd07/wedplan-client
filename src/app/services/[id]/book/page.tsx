@@ -49,7 +49,7 @@ export default function BookingPage() {
         setLoading(true);
 
         const response = await apiFetch(
-          `http://localhost:5000/api/services/${params.id}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/api/services/${params.id}`,
           { signal: controller.signal },
         );
 
@@ -101,7 +101,7 @@ export default function BookingPage() {
       setSubmitting(true);
 
       const response = await apiFetch(
-        "http://localhost:5000/api/bookings/create",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/bookings/create`,
         {
           method: "POST",
           headers: {

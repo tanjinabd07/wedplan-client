@@ -72,7 +72,7 @@ export default function DashboardPage() {
         setServicesError("");
 
         const response = await apiFetch(
-          "http://localhost:5000/api/services/my-services",
+          `${process.env.NEXT_PUBLIC_API_URL}/api/services/my-services`,
           {
             method: "GET",
           },
@@ -119,7 +119,7 @@ export default function DashboardPage() {
         setBookingsError("");
 
         const response = await apiFetch(
-          "http://localhost:5000/api/bookings/my-bookings",
+          `${process.env.NEXT_PUBLIC_API_URL}/api/bookings/my-bookings`,
           {
             method: "GET",
           },
@@ -166,7 +166,7 @@ export default function DashboardPage() {
         setVendorBookingsError("");
 
         const response = await apiFetch(
-          "http://localhost:5000/api/bookings/vendor-bookings",
+          `${process.env.NEXT_PUBLIC_API_URL}/api/bookings/vendor-bookings`,
           {
             method: "GET",
           },

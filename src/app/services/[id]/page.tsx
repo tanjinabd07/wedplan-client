@@ -42,7 +42,7 @@ export default function ServiceDetailsPage() {
         setError("");
 
         const response = await apiFetch(
-          `http://localhost:5000/api/services/${params.id}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/api/services/${params.id}`,
           { signal: controller.signal },
         );
 

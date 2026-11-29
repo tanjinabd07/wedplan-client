@@ -60,7 +60,7 @@ export default function MyServicesPage() {
       setError("");
 
       const response = await apiFetch(
-        "http://localhost:5000/api/services/my-services",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/services/my-services`,
       );
 
       const data = await response.json();
@@ -86,7 +86,7 @@ export default function MyServicesPage() {
         setError("");
 
         const response = await apiFetch(
-          "http://localhost:5000/api/services/my-services",
+          `${process.env.NEXT_PUBLIC_API_URL}/api/services/my-services`,
           { signal: controller.signal },
         );
 
@@ -119,7 +119,7 @@ export default function MyServicesPage() {
       setDeletingId(id);
 
       const response = await apiFetch(
-        `http://localhost:5000/api/services/my-services/${id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/services/my-services/${id}`,
         {
           method: "DELETE",
         },

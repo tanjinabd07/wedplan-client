@@ -37,7 +37,7 @@ export default function SubscriptionPage() {
         setError("");
 
         const response = await fetch(
-          "http://localhost:5000/api/subscriptions/status",
+          `${process.env.NEXT_PUBLIC_API_URL}/api/subscriptions/status`,
           {
             method: "GET",
             credentials: "include",
@@ -80,7 +80,7 @@ export default function SubscriptionPage() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/subscriptions/checkout",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/subscriptions/checkout`,
         {
           method: "POST",
           credentials: "include",

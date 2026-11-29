@@ -51,7 +51,7 @@ export default function AddServicePage() {
       const formData = new FormData();
       formData.append("image", imageFile);
 
-      const uploadResponse = await fetch("http://localhost:5000/api/upload", {
+      const uploadResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/upload`, {
         method: "POST",
         credentials: "include",
         body: formData,
@@ -66,7 +66,7 @@ export default function AddServicePage() {
       const imageUrl = uploadData.imageUrl;
 
       // Step 2: Save service with uploaded image URL
-      const response = await fetch("http://localhost:5000/api/services/add", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/services/add`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

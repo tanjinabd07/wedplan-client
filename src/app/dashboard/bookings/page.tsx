@@ -44,8 +44,8 @@ export default function MyBookingsPage() {
 
         const endpoint =
           role === "vendor"
-            ? "http://localhost:5000/api/bookings/vendor-bookings"
-            : "http://localhost:5000/api/bookings/my-bookings";
+            ? `${process.env.NEXT_PUBLIC_API_URL}/api/bookings/vendor-bookings`
+            : `${process.env.NEXT_PUBLIC_API_URL}/api/bookings/my-bookings`;
 
         const response = await apiFetch(endpoint, {
           method: "GET",
@@ -95,8 +95,8 @@ export default function MyBookingsPage() {
       const isCancel = action === "cancelled";
 
       const endpoint = isCancel
-        ? `http://localhost:5000/api/bookings/${bookingId}/cancel`
-        : `http://localhost:5000/api/bookings/${bookingId}/status`;
+        ? `${process.env.NEXT_PUBLIC_API_URL}/api/bookings/${bookingId}/cancel`
+        : `${process.env.NEXT_PUBLIC_API_URL}/api/bookings/${bookingId}/status`;
 
       const response = await apiFetch(endpoint, {
         method: "PATCH",

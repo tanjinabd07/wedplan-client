@@ -68,7 +68,7 @@ export default function AdminPage() {
     const loadServices = async () => {
       try {
         const response = await apiFetch(
-          "http://localhost:5000/api/services/pending",
+          `${process.env.NEXT_PUBLIC_API_URL}/api/services/pending`,
         );
 
         const data = await response.json();
@@ -103,7 +103,7 @@ export default function AdminPage() {
         params.set("role", roleFilter);
 
         const response = await apiFetch(
-          `http://localhost:5000/api/admin/users?${params.toString()}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/api/admin/users?${params.toString()}`,
         );
 
         const data = await response.json();
@@ -138,7 +138,7 @@ export default function AdminPage() {
         params.set("status", transactionStatus);
 
         const response = await apiFetch(
-          `http://localhost:5000/api/admin/transactions?${params.toString()}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/api/admin/transactions?${params.toString()}`,
         );
 
         const data = await response.json();
@@ -170,7 +170,7 @@ export default function AdminPage() {
       setError("");
 
       const response = await apiFetch(
-        `http://localhost:5000/api/services/${serviceId}/status`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/services/${serviceId}/status`,
         {
           method: "PATCH",
           headers: {
@@ -204,7 +204,7 @@ export default function AdminPage() {
       setProcessingEmail(email);
 
       const response = await apiFetch(
-        `http://localhost:5000/api/admin/users/${encodeURIComponent(email)}/block`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/admin/users/${encodeURIComponent(email)}/block`,
         {
           method: "PATCH",
           headers: {

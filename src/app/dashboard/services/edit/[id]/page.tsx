@@ -37,7 +37,7 @@ export default function EditServicePage() {
     const fetchService = async () => {
       try {
         const response = await apiFetch(
-          "http://localhost:5000/api/services/my-services",
+          `${process.env.NEXT_PUBLIC_API_URL}/api/services/my-services`,
           { signal: controller.signal },
         );
 
@@ -87,7 +87,7 @@ export default function EditServicePage() {
 
     try {
       const response = await apiFetch(
-        `http://localhost:5000/api/services/my-services/${params.id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/services/my-services/${params.id}`,
         {
           method: "PATCH",
           headers: {

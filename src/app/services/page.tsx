@@ -25,7 +25,7 @@ export default function ServicesPage() {
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/services");
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/services`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch services");
