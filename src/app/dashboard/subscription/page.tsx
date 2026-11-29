@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { apiFetch } from "@/lib/api";
 
 interface Subscription {
   plan: "free" | "premium";
@@ -36,7 +37,7 @@ export default function SubscriptionPage() {
       try {
         setError("");
 
-        const response = await fetch(
+        const response = await apiFetch(
           `${process.env.NEXT_PUBLIC_API_URL}/api/subscriptions/status`,
           {
             method: "GET",
@@ -79,7 +80,7 @@ export default function SubscriptionPage() {
       setUpgrading(true);
       setError("");
 
-      const response = await fetch(
+      const response = await apiFetch(
         `${process.env.NEXT_PUBLIC_API_URL}/api/subscriptions/checkout`,
         {
           method: "POST",
