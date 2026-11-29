@@ -4,7 +4,7 @@ import CategorySection from "@/components/category";
 import FeaturedServices from "@/components/FeaturedServices";
 import HowItWorks from "@/components/HowItWorks";
 import CTASection from "@/components/CTASection";
-import Footer from "@/components/Footer";
+
 
 export default function HomePage() {
   return (
@@ -14,7 +14,7 @@ export default function HomePage() {
       <FeaturedServices />
       <HowItWorks />
       <CTASection />
-      <Footer />
+      
     </div>
   );
 }
