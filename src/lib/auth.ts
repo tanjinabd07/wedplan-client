@@ -3,6 +3,7 @@ import { createAuthMiddleware, APIError } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { attachDatabasePool } from "@vercel/functions";
 
 const mongoUri = process.env.MONGODB_URI;
 const authSecret = process.env.BETTER_AUTH_SECRET;
@@ -20,7 +21,23 @@ if (!authUrl) {
   throw new Error("BETTER_AUTH_URL is missing from environment variables");
 }
 
-const client = new MongoClient(mongoUri);
+// একই client বারবার ব্যবহার হবে
+const globalForMongo = globalThis as unknown as {
+  mongoClient?: MongoClient;
+};
+
+let client = globalForMongo.mongoClient;
+
+if (!client) {
+  client = new MongoClient(mongoUri, { maxIdleTimeMS: 5000 });
+  // Vercel function suspend হওয়ার আগে idle connection বন্ধ করবে
+  attachDatabasePool(client);
+  globalForMongo.mongoClient = client;
+}
+
+// Better Auth query করার আগে connection তৈরি হবে
+await client.connect();
+
 const db = client.db("wedplan");
 
 export const auth = betterAuth({
@@ -42,7 +59,6 @@ export const auth = betterAuth({
         defaultValue: "customer",
         input: true,
       },
-
       isBlocked: {
         type: "boolean",
         required: false,
@@ -51,6 +67,7 @@ export const auth = betterAuth({
       },
     },
   },
+
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID as string,
