@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
+import { apiFetch } from "@/lib/api";
 
 export default function AddServicePage() {
   const { data: session, isPending } = authClient.useSession();
@@ -51,11 +52,14 @@ export default function AddServicePage() {
       const formData = new FormData();
       formData.append("image", imageFile);
 
-      const uploadResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/upload`, {
-        method: "POST",
-        credentials: "include",
-        body: formData,
-      });
+      const uploadResponse = await apiFetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/upload`,
+        {
+          method: "POST",
+          credentials: "include",
+          body: formData,
+        },
+      );
 
       const uploadData = await uploadResponse.json();
 
@@ -66,21 +70,24 @@ export default function AddServicePage() {
       const imageUrl = uploadData.imageUrl;
 
       // Step 2: Save service with uploaded image URL
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/services/add`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await apiFetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/services/add`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            title,
+            category,
+            description,
+            price: Number(price),
+            location,
+            image: imageUrl,
+          }),
         },
-        credentials: "include",
-        body: JSON.stringify({
-          title,
-          category,
-          description,
-          price: Number(price),
-          location,
-          image: imageUrl,
-        }),
-      });
+      );
 
       const data = await response.json();
 
