@@ -34,7 +34,7 @@ export default function CategorySection() {
           {categories.map((category) => (
             <Link
               key={category.name}
-              href="/services"
+              href={`/services?category=${encodeURIComponent(category.name)}`}
               className="group rounded-2xl border border-[#f0e3e5] bg-white p-6 text-center shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#a16b7e] hover:shadow-lg"
             >
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#f9edf0] text-3xl transition group-hover:bg-[#813d54]">

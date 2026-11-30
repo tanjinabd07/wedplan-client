@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter, useSearchParams } from "next/navigation";
+
 interface Service {
   _id: string;
   title: string;
@@ -13,19 +15,44 @@ interface Service {
   image?: string;
 }
 
-export default function ServicesPage() {
+
+// "Wedding Venue", "Venue" আর "Venues" একই category ধরা হবে
+const normalize = (value: string) =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/^wedding\s+/, "")
+    .replace(/s$/, "");
+
+function ServicesContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState("default");
+
+  // Selected category আসবে URL থেকে
+  const selectedCategory = searchParams.get("category") || "All";
+
+  const changeCategory = (category: string) => {
+    const url =
+      category === "All"
+        ? "/services"
+        : `/services?category=${encodeURIComponent(category)}`;
+
+    router.replace(url, { scroll: false });
+  };
 
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/services`);
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/api/services`,
+        );
 
         if (!response.ok) {
           throw new Error("Failed to fetch services");
@@ -46,11 +73,20 @@ export default function ServicesPage() {
 
   // Get unique categories
   const categories = useMemo(() => {
-    return [
-      "All",
-      ...Array.from(new Set(services.map((service) => service.category))),
-    ];
-  }, [services]);
+    const list = Array.from(
+      new Set(services.map((service) => service.category)),
+    );
+
+    // URL-এর category-তে কোনো service না থাকলেও button দেখাবে
+    if (
+      selectedCategory !== "All" &&
+      !list.some((item) => normalize(item) === normalize(selectedCategory))
+    ) {
+      list.push(selectedCategory);
+    }
+
+    return ["All", ...list];
+  }, [services, selectedCategory]);
 
   // Search, filter and sort services
   const filteredServices = useMemo(() => {
@@ -69,7 +105,8 @@ export default function ServicesPage() {
 
     if (selectedCategory !== "All") {
       result = result.filter(
-        (service) => service.category === selectedCategory,
+        (service) =>
+          normalize(service.category) === normalize(selectedCategory),
       );
     }
 
@@ -136,9 +173,9 @@ export default function ServicesPage() {
                 {categories.map((category) => (
                   <button
                     key={category}
-                    onClick={() => setSelectedCategory(category)}
+                    onClick={() => changeCategory(category)}
                     className={`rounded-full px-5 py-2 text-sm font-medium transition ${
-                      selectedCategory === category
+                      normalize(selectedCategory) === normalize(category)
                         ? "bg-[#813d54] text-white"
                         : "bg-[#fff0f2] text-[#7c3547] hover:bg-[#f4dfe5]"
                     }`}
@@ -192,8 +229,8 @@ export default function ServicesPage() {
               <button
                 onClick={() => {
                   setSearch("");
-                  setSelectedCategory("All");
                   setSortBy("default");
+                  changeCategory("All");
                 }}
                 className="text-sm font-semibold text-[#813d54] hover:underline"
               >
@@ -273,5 +310,18 @@ export default function ServicesPage() {
         )}
       </div>
     </main>
+  );
+}
+
+// useSearchParams ব্যবহার করলে build-এর জন্য Suspense লাগে
+export default function ServicesPage() {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-20 text-center text-[#7c3547]">Loading services...</p>
+      }
+    >
+      <ServicesContent />
+    </Suspense>
   );
 }
