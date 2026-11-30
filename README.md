@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💍 WedPlan – Wedding Planning Platform
 
-## Getting Started
+**Plan Your Dream Wedding, All in One Place.**
 
-First, run the development server:
+WedPlan is a modern full-stack wedding planning platform that connects customers with professional wedding service vendors. Customers can explore wedding services, compare prices, view service details, and submit booking requests. Vendors can manage their services and bookings, while administrators manage users, services, and transactions.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🌐 Live Demo
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Live Website:** https://wedplan-client-one-steel.vercel.app/
+- **Frontend Repository:** (https://github.com/tanjinabd07/wedplan-client)
+- **Backend Repository:**  https://github.com/tanjinabd07/wedplan-backend
+ 
+## ✨ Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 👤 Authentication & Authorization
+- Secure user authentication using Better Auth and JWT.
+- Role-based access for Customers, Vendors, and Admins.
+- Protected routes and API endpoints.
+- Blocked user access control.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 💐 Customer Features
+- Browse and search wedding services.
+- Filter services by category and sort by price.
+- View detailed service information.
+- Submit wedding service booking requests.
+- Track booking status.
+- Cancel pending bookings.
+- Update profile information and profile image.
 
-## Learn More
+### 🏪 Vendor Features
+- Create and manage vendor services.
+- Edit and delete existing services.
+- Upload service images.
+- View and manage customer booking requests.
+- Accept or reject pending bookings.
+- Manage Free and Premium subscription plans.
+- Upgrade to Premium using Stripe Checkout.
 
-To learn more about Next.js, take a look at the following resources:
+### 🛡️ Admin Features
+- Manage customers and vendors.
+- Block and unblock users.
+- Approve or reject submitted services.
+- Manage published services.
+- Monitor transactions and payment records.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 💳 Payment Integration
+- Stripe Checkout integration.
+- Premium subscription payment.
+- Webhook-based payment verification.
+- Automatic Premium plan activation after successful payment.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠️ Technologies Used
 
-## Deploy on Vercel
+**Frontend:**
+- Next.js
+- React.js
+- TypeScript
+- Tailwind CSS
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Backend:**
+- Node.js
+- Express.js
+- MongoDB
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Authentication & Security:**
+- Better Auth
+- JWT
+
+**Payment & Image Upload:**
+- Stripe
+- ImgBB
+
+
+This project was developed for educational and portfolio purposes.
